@@ -531,4 +531,28 @@ mail.addEventListener("click",()=>{const t=mail.querySelector("span");navigator.
 
 if(location.hash==="#swiftui-to-flutter")document.getElementById("swiftui-to-flutter").open=true;
 const q=new URLSearchParams(location.search);view(q.get("for"));
-</script></body></html>
+</script><script>
+/* Analytics: GoatCounter (free, no cookies). Nothing loads or is sent while GC is empty. */
+(()=>{const GC="dsaiynov";if(!GC)return;
+const queue=[],sent=new Set();
+const flush=()=>{if(window.goatcounter?.count)queue.splice(0).forEach(e=>goatcounter.count(e))};
+const track=name=>{if(sent.has(name))return;sent.add(name);queue.push({path:name,title:name,event:true});flush()};
+const s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;s.onload=flush;document.body.appendChild(s);
+const slug=t=>t.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+/* seen = stays in the middle of the screen for 1.5 s */
+const names=new Map();
+["about","projects","experience","events","blog"].forEach(id=>names.set(document.getElementById(id),"seen-section-"+id));
+document.querySelectorAll("#work article").forEach(a=>names.set(a,"seen-project-"+slug(a.querySelector("h2").textContent)));
+const timers=new Map();
+const io=new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(timers.get(e.target));if(e.isIntersecting)timers.set(e.target,setTimeout(()=>{if(!document.hidden)track(names.get(e.target))},1500))}),{rootMargin:"-35% 0px -35% 0px"});
+names.forEach((_,el)=>io.observe(el));
+addEventListener("click",e=>{const t=e.target.closest("a,button,summary");if(!t)return;
+if(t.matches("#view button"))track("view-"+t.dataset.v);
+else if(t.id==="race"||t.id==="tidy")track("demo-"+t.id);
+else if(t.matches("summary"))track("blog-open-"+(t.parentElement.id||slug(t.querySelector("b").textContent)));
+else if(t.id==="mail"||t.protocol==="mailto:")track("contact-email");
+else if(t.pathname?.endsWith(".pdf"))track("cv-download-"+(t.pathname.includes("_AI")?"ai":"ios"));
+else if(t.host&&t.host!==location.host)track("out-"+t.host.replace(/^www\./,"")+t.pathname.replace(/\/$/,""))},true);
+})();
+</script>
+</body></html>
